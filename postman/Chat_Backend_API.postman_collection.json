@@ -1,0 +1,486 @@
+{
+	"info": {
+		"_postman_id": "chat-backend-api",
+		"name": "Chat Backend API",
+		"description": "All API routes for the chat backend. Set baseUrl and accessToken in collection variables (or environment).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{ "key": "baseUrl", "value": "http://localhost:3000/api" },
+		{ "key": "accessToken", "value": "" }
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{ "key": "token", "value": "{{accessToken}}", "type": "string" }
+		]
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"johndoe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"secret123\",\n  \"phone\": \"+1234567890\"\n}\n"
+						},
+						"url": "{{baseUrl}}/auth/register"
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"secret123\"\n}\n"
+						},
+						"url": "{{baseUrl}}/auth/login"
+					}
+				},
+				{
+					"name": "Verify Email",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"code\": \"123456\"\n}\n"
+						},
+						"url": "{{baseUrl}}/auth/verify-email"
+					}
+				},
+				{
+					"name": "Resend OTP",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\"\n}\n"
+						},
+						"url": "{{baseUrl}}/auth/resend-otp"
+					}
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\"\n}\n"
+						},
+						"url": "{{baseUrl}}/auth/forgot-password"
+					}
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"code\": \"123456\",\n  \"password\": \"newsecret123\"\n}\n"
+						},
+						"url": "{{baseUrl}}/auth/reset-password"
+					}
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refreshToken\": \"your_refresh_token_here\"\n}\n"
+						},
+						"url": "{{baseUrl}}/auth/refresh-token"
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refreshToken\": \"your_refresh_token_here\"\n}\n"
+						},
+						"url": "{{baseUrl}}/auth/logout"
+					}
+				},
+				{
+					"name": "Logout All",
+					"request": {
+						"method": "POST",
+						"url": "{{baseUrl}}/auth/logout-all"
+					}
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get Me (current user)",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/users/me"
+					}
+				},
+				{
+					"name": "Update Me",
+					"request": {
+						"method": "PUT",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"newname\",\n  \"phone\": \"+9876543210\"\n}\n"
+						},
+						"url": "{{baseUrl}}/users/me"
+					}
+				},
+				{
+					"name": "Add FCM Token",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fcmToken\": \"device_fcm_token_here\"\n}\n"
+						},
+						"url": "{{baseUrl}}/users/me/fcm-token"
+					}
+				},
+				{
+					"name": "Get All Users (Admin)",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/users"
+					}
+				},
+				{
+					"name": "Get User By Id (Admin)",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/users/{{userId}}"
+					}
+				},
+				{
+					"name": "Update User By Id (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"newname\",\n  \"role\": \"USER\",\n  \"isBanned\": false\n}\n"
+						},
+						"url": "{{baseUrl}}/users/{{userId}}"
+					}
+				},
+				{
+					"name": "Delete User (Admin)",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/users/{{userId}}"
+					}
+				}
+			]
+		},
+		{
+			"name": "Chats",
+			"item": [
+				{
+					"name": "Create 1-1 Chat (by phone)",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"otherUserPhone\": \"+1234567890\"\n}\n"
+						},
+						"url": "{{baseUrl}}/chats"
+					}
+				},
+				{
+					"name": "Create Group Chat",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"My Group\",\n  \"memberIds\": [2, 3]\n}\n"
+						},
+						"url": "{{baseUrl}}/chats/group"
+					}
+				},
+				{
+					"name": "Get My Chats",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/chats"
+					}
+				},
+				{
+					"name": "Get Chat By Id",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/chats/{{chatId}}"
+					}
+				},
+				{
+					"name": "Update Chat Info",
+					"request": {
+						"method": "PUT",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Group Name\"\n}\n"
+						},
+						"url": "{{baseUrl}}/chats/{{chatId}}"
+					}
+				},
+				{
+					"name": "Delete Chat",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/chats/{{chatId}}"
+					}
+				},
+				{
+					"name": "Add Member To Chat",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 3\n}\n"
+						},
+						"url": "{{baseUrl}}/chats/{{chatId}}/members"
+					}
+				},
+				{
+					"name": "Remove Member From Chat",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/chats/{{chatId}}/members/{{userId}}"
+					}
+				},
+				{
+					"name": "Leave Chat",
+					"request": {
+						"method": "POST",
+						"url": "{{baseUrl}}/chats/{{chatId}}/leave"
+					}
+				}
+			]
+		},
+		{
+			"name": "Messages",
+			"item": [
+				{
+					"name": "Send Message",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"chatId\": 1,\n  \"content\": \"Hello!\",\n  \"type\": \"text\"\n}\n"
+						},
+						"url": "{{baseUrl}}/messages"
+					}
+				},
+				{
+					"name": "Get Unread Count",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/messages/unread/count"
+					}
+				},
+				{
+					"name": "Get Messages By Chat",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/messages/{{chatId}}"
+					}
+				},
+				{
+					"name": "Edit Message",
+					"request": {
+						"method": "PUT",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Updated message text\"\n}\n"
+						},
+						"url": "{{baseUrl}}/messages/{{messageId}}"
+					}
+				},
+				{
+					"name": "Delete Message",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/messages/{{messageId}}"
+					}
+				},
+				{
+					"name": "Mark Message As Read",
+					"request": {
+						"method": "POST",
+						"url": "{{baseUrl}}/messages/{{messageId}}/read"
+					}
+				}
+			]
+		},
+		{
+			"name": "Files",
+			"item": [
+				{
+					"name": "Upload File",
+					"request": {
+						"method": "POST",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "messageId", "value": "1", "type": "text" },
+								{ "key": "file", "type": "file", "src": "" }
+							]
+						},
+						"url": "{{baseUrl}}/files/upload"
+					}
+				},
+				{
+					"name": "Get File",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/files/{{fileId}}"
+					}
+				},
+				{
+					"name": "Delete File",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/files/{{fileId}}"
+					}
+				}
+			]
+		},
+		{
+			"name": "Presence",
+			"item": [
+				{
+					"name": "Set Me Online",
+					"request": {
+						"method": "POST",
+						"url": "{{baseUrl}}/presence/me/online"
+					}
+				},
+				{
+					"name": "Set Me Offline",
+					"request": {
+						"method": "POST",
+						"url": "{{baseUrl}}/presence/me/offline"
+					}
+				},
+				{
+					"name": "Get Online Users",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/presence/online"
+					}
+				},
+				{
+					"name": "Get Last Seen",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/presence/{{userId}}/last-seen"
+					}
+				}
+			]
+		},
+		{
+			"name": "Notifications",
+			"item": [
+				{
+					"name": "Get Notifications",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/notifications"
+					}
+				},
+				{
+					"name": "Mark Notification Read",
+					"request": {
+						"method": "POST",
+						"url": "{{baseUrl}}/notifications/{{id}}/read"
+					}
+				},
+				{
+					"name": "Clear Notifications",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/notifications"
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Get System Stats",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/admin/stats"
+					}
+				},
+				{
+					"name": "Ban User",
+					"request": {
+						"method": "POST",
+						"url": "{{baseUrl}}/admin/ban/{{userId}}"
+					}
+				},
+				{
+					"name": "Unban User",
+					"request": {
+						"method": "POST",
+						"url": "{{baseUrl}}/admin/unban/{{userId}}"
+					}
+				},
+				{
+					"name": "Delete Message (Admin)",
+					"request": {
+						"method": "DELETE",
+						"url": "{{baseUrl}}/admin/message/{{messageId}}"
+					}
+				},
+				{
+					"name": "Send Admin Notification",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Announcement\",\n  \"body\": \"Server maintenance tonight.\",\n  \"userIds\": [1, 2]\n}\n"
+						},
+						"url": "{{baseUrl}}/admin/notifications"
+					}
+				}
+			]
+		}
+	]
+}

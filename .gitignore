@@ -1,0 +1,8 @@
+/node_modules
+.env
+firebase_service_account.json
+.DS_Store
+*.log
+npm-debug.log*
+dist/
+coverage/
